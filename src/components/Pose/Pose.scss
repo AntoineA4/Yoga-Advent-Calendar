@@ -1,0 +1,27 @@
+.pose {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #4a5528;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  &--0 {
+    background: #cfd5ae;
+  }
+
+  &--1 {
+    background: var(--sable);
+  }
+
+  &--2 {
+    background: var(--sauge);
+  }
+
+  &--3 {
+    background: #e6dcc2;
+  }
+}

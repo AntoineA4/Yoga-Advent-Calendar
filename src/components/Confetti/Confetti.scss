@@ -1,0 +1,36 @@
+.confetti {
+  position: absolute;
+  top: 45%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+
+  &__piece {
+    position: absolute;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    animation: confetti-boom 1.6s cubic-bezier(0.1, 0.7, 0.3, 1) forwards;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    display: none;
+  }
+}
+
+@keyframes confetti-boom {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0);
+  }
+
+  70% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+  }
+}

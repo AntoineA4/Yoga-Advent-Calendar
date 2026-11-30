@@ -1,0 +1,76 @@
+.socials {
+  padding: 72px 32px;
+  background: var(--vert-bandeau);
+  color: var(--creme);
+
+  &__inner {
+    max-width: 760px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  &__title {
+    margin: 0 0 12px;
+    font-family: var(--police-titre);
+    font-size: clamp(28px, 3.2vw, 40px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  &__text {
+    margin: 0 0 32px;
+    color: #ece8d4;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  &__link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: var(--creme);
+    color: var(--texte);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1),
+      box-shadow 0.25s;
+
+    &[href]:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 22px rgba(34, 40, 26, 0.25);
+    }
+
+    &:focus-visible {
+      outline-color: var(--creme);
+    }
+  }
+
+  @media (max-width: 560px) {
+    padding: 48px 20px;
+
+    &__links {
+      gap: 8px;
+    }
+
+    &__link {
+      padding: 10px 16px;
+      font-size: 15px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__link {
+      transition: none;
+    }
+  }
+}

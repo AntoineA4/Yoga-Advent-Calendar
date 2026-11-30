@@ -1,0 +1,270 @@
+$rebond: cubic-bezier(0.3, 1.6, 0.5, 1);
+
+.day-cell {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 0.25s $rebond,
+    box-shadow 0.25s;
+
+  &--past {
+    overflow: hidden;
+    border-radius: 20px;
+
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 22px rgba(34, 40, 26, 0.25);
+    }
+  }
+
+  &--gift:hover {
+    transform: translateY(-6px) scale(1.04);
+  }
+
+  &--refused {
+    animation: day-cell-nope 0.5s ease-in-out;
+  }
+
+  // hqdefault a des bandes noires en haut et en bas : on zoome pour les cacher.
+  &__thumbnail {
+    position: absolute;
+    top: -16.67%;
+    left: 0;
+    width: 100%;
+    height: 116.34%;
+    object-fit: cover;
+  }
+
+  &__number {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 3px 10px;
+    border-radius: 10px;
+    background: var(--texte);
+    color: var(--creme);
+    font-family: var(--police-titre);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  &__bar {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    align-items: center;
+    padding: 8px 10px 8px 12px;
+    background: var(--texte);
+    color: var(--creme);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__play {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin-left: auto;
+    border-radius: 50%;
+    background: var(--rouge);
+    color: #fff;
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  &__halo {
+    position: absolute;
+    inset: 6%;
+    border-radius: 24px;
+    animation: day-cell-halo 1.8s ease-out infinite;
+  }
+
+  &__hop {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 95%;
+    animation: day-cell-hop 1.8s ease-in-out infinite;
+  }
+
+  &__wiggle {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 90%;
+    animation: day-cell-wiggle 6s ease-in-out infinite;
+  }
+
+  &__open {
+    position: absolute;
+    top: -6px;
+    left: 50%;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--texte);
+    color: var(--creme);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  // Maquette mobile : pas de barre ni de durée, juste le bouton lecture.
+  @media (max-width: 560px) {
+    &--past {
+      border-radius: 14px;
+    }
+
+    // Sans barre du bas, il faut zoomer plus pour cacher les bandes noires,
+    // avec une marge pour les arrondis de pixels.
+    &__thumbnail {
+      top: -20%;
+      height: 140%;
+    }
+
+    &__number {
+      top: 6px;
+      left: 6px;
+      padding: 1px 7px;
+      border-radius: 7px;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+
+    &__bar {
+      inset: auto 6px 6px auto;
+      padding: 0;
+      border-radius: 50%;
+    }
+
+    &__duration {
+      display: none;
+    }
+
+    &__play {
+      width: 22px;
+      height: 22px;
+
+      svg {
+        width: 10px;
+        height: 10px;
+      }
+    }
+
+    &__halo {
+      border-radius: 14px;
+    }
+
+    &__open {
+      top: -8px;
+      padding: 2px 8px;
+      font-size: 11px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &--refused,
+    &__halo,
+    &__hop,
+    &__wiggle {
+      animation: none;
+    }
+  }
+}
+
+@keyframes day-cell-wiggle {
+  0%,
+  84%,
+  100% {
+    transform: rotate(0);
+  }
+
+  87% {
+    transform: rotate(-5deg);
+  }
+
+  90% {
+    transform: rotate(4deg);
+  }
+
+  93% {
+    transform: rotate(-3deg);
+  }
+
+  96% {
+    transform: rotate(1.5deg);
+  }
+}
+
+@keyframes day-cell-hop {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+
+  10% {
+    transform: translateY(0) scale(1.06, 0.94);
+  }
+
+  30% {
+    transform: translateY(-10%) scale(0.97, 1.04);
+  }
+
+  50% {
+    transform: translateY(0) scale(1.04, 0.96);
+  }
+
+  60% {
+    transform: translateY(0) scale(1, 1);
+  }
+}
+
+@keyframes day-cell-halo {
+  0% {
+    box-shadow: 0 0 0 0 rgba(201, 73, 63, 0.75);
+  }
+
+  100% {
+    box-shadow: 0 0 0 26px rgba(201, 73, 63, 0);
+  }
+}
+
+@keyframes day-cell-nope {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-8px) rotate(-3deg);
+  }
+
+  40% {
+    transform: translateX(7px) rotate(3deg);
+  }
+
+  60% {
+    transform: translateX(-5px);
+  }
+
+  80% {
+    transform: translateX(3px);
+  }
+}

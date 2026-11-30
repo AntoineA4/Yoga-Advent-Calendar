@@ -1,0 +1,25 @@
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 28px 32px;
+  color: var(--texte-secondaire);
+  font-size: 14px;
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  &__link {
+    color: inherit;
+  }
+
+  @media (max-width: 560px) {
+    padding: 28px 16px;
+  }
+}

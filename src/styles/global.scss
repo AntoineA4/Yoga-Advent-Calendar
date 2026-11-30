@@ -1,0 +1,38 @@
+:root {
+  --creme: #f5efe3;
+  --texte: #22281a;
+  --texte-secondaire: #3f3d2c;
+  --vert-bandeau: #3e442a;
+  --olive: #5f6b33;
+  --olive-fonce: #3b4426;
+  --sauge: #c2cba6;
+  --sable: #e3d3b3;
+  --rouge: #a8322d;
+  --rouge-fonce: #7e2420;
+  --rouge-clair: #c9493f;
+  --rose: #eba99c;
+  --creme-ruban: #e9ddbf;
+
+  --police-titre: 'Bricolage Grotesque', sans-serif;
+  --police-texte: 'Figtree', system-ui, sans-serif;
+}
+
+:focus-visible {
+  outline: 3px solid var(--texte);
+  outline-offset: 4px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--creme);
+  color: var(--texte);
+  font-family: var(--police-texte);
+  font-size: 17px;
+  line-height: 1.55;
+}

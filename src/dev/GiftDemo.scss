@@ -1,0 +1,28 @@
+.gift-demo {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 16px;
+
+  &__title {
+    font-family: var(--police-titre);
+  }
+
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px 18px;
+  }
+
+  &__item {
+    max-width: 100%;
+    margin: 0;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  &__box {
+    position: relative;
+    max-width: 100%;
+    aspect-ratio: 1;
+  }
+}

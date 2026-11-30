@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Calendrier de l'Avent Yoga — mobile</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&amp;family=Figtree:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5EFE3}
+a{color:#A8322D}a:hover{color:#7E2420}
+.cal{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px 18px}
+@media (max-width:900px){.cal{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){.cal{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}}
+.giftbtn{position:relative;display:block;width:100%;aspect-ratio:1/1;border:none;padding:0;background:transparent;cursor:pointer;font:inherit;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.giftbtn:hover{transform:translateY(-6px) scale(1.04)}
+.giftbtn:focus-visible,.lift:focus-visible{outline:3px solid #22281A;outline-offset:4px}
+.lift{transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.lift:hover{transform:translateY(-5px);box-shadow:0 12px 22px rgba(34,40,26,.25)}
+.wig{position:absolute;inset:0;transform-origin:50% 90%;animation:wiggle 6s ease-in-out infinite}
+.hop{position:absolute;inset:0;transform-origin:50% 95%;animation:hop 1.8s ease-in-out infinite}
+.halo{position:absolute;inset:6%;border-radius:24px;animation:halo 1.8s ease-out infinite}
+.nope{animation:nope .5s ease-in-out}
+@keyframes wiggle{0%,84%,100%{transform:rotate(0)}87%{transform:rotate(-5deg)}90%{transform:rotate(4deg)}93%{transform:rotate(-3deg)}96%{transform:rotate(1.5deg)}}
+@keyframes hop{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(0) scale(1.06,.94)}30%{transform:translateY(-10%) scale(.97,1.04)}50%{transform:translateY(0) scale(1.04,.96)}60%{transform:translateY(0) scale(1,1)}}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(168,50,45,.45)}100%{box-shadow:0 0 0 26px rgba(168,50,45,0)}}
+@keyframes nope{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px) rotate(-3deg)}40%{transform:translateX(7px) rotate(3deg)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;animation:fade .3s ease-out}
+.stage{position:relative;width:min(60vmin,440px);aspect-ratio:1/1}
+.og-grow{position:absolute;inset:0;animation:grow .8s cubic-bezier(.2,1.3,.4,1) both,shakebig .4s .8s ease-in-out 2}
+.og-burst{position:absolute;inset:0;animation:pop .55s ease-in forwards}
+.og-burst .lid{animation:lidoff .5s ease-out forwards}
+.confetti{position:absolute;left:50%;top:45%;width:0;height:0}
+.cf{position:absolute;left:0;top:0;opacity:0;animation:boom 1.6s cubic-bezier(.1,.7,.3,1) forwards}
+.video-in{animation:modalin .45s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes grow{0%{transform:scale(.18) translateY(40%);opacity:.4}100%{transform:scale(1);opacity:1}}
+@keyframes shakebig{0%,100%{transform:rotate(0)}25%{transform:rotate(-7deg) scale(1.03)}75%{transform:rotate(7deg) scale(1.03)}}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.18,.86)}100%{transform:scale(1.5);opacity:0}}
+@keyframes lidoff{to{transform:translate(18%,-90%) rotate(28deg);opacity:0}}
+@keyframes boom{0%{opacity:1;transform:translate(0,0) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+@keyframes modalin{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.wig,.hop,.halo,.og-grow,.og-burst,.og-burst .lid,.cf,.video-in,.nope,.ov{animation:none}.cf{display:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 1400px; box-sizing: border-box; background: #F5EFE3; color: #22281A; font-family: Figtree, system-ui, sans-serif; font-size: 16px; line-height: 1.5; overflow: hidden">
+<header style="position: relative; overflow: hidden;  background: #3E442A; color: #F5EFE3">
+<div style="position: relative; z-index: 1; padding: 32px 20px 4px">
+<p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 32px; letter-spacing: -0.025em; line-height: 1.08"><span style="display: block">Bonjour,</span><span style="display: block; padding-left: 1.1em; color: #EBA99C">moi c'est Marine.</span></p>
+<p style="margin: 12px 0 0; color: #ECE8D4; font-size: 15px">Jusqu'à Noël, une séance de 10 à 35 min chaque jour, pour prendre un moment pour vous.</p>
+</div>
+<div style="position: relative; height: 240px">
+<img src="/_blob/6aea6c3e70e11ef58c5b65b33848a955" alt="Marine en posture d'étirement latéral sur son tapis de yoga" style="display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 0; height: 90px; background: linear-gradient(180deg, #3E442A 0%, rgba(62,68,42,0) 100%)"></div>
+</div>
+</header>
+<main style="padding: 28px 16px 40px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 38px; letter-spacing: -0.035em; line-height: 1"><span style="display: block">Calendrier</span><span style="display: block">de l'Avent</span><span style="display: block; color: #A8322D; text-shadow: 0.06em 0.06em 0 #E3D3B3">yoga</span></h1>
+
+<p style="margin: 8px 0 20px; color: #3F3D2C; font-weight: 500; font-size: 15px">8 cases ouvertes sur 24</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 10px">
+<sc-for list="{{days}}" as="d" hint-placeholder-count="24">
+<sc-if value="{{d.isPast}}" hint-placeholder-val="{{true}}">
+<div style="position: relative; aspect-ratio: 1 / 1; border-radius: 14px; overflow: hidden; background: {{d.thumbBg}}">
+<sc-if value="{{d.pose0}}" hint-placeholder-val="{{true}}"><svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%" fill="none" stroke="#4A5528" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="24" r="6"></circle><path d="M50 30v30M50 38L41 16M50 38l9-22M50 60v26M50 60l-12 8 12 4M20 88h60"></path></svg></sc-if>
+<sc-if value="{{d.pose1}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%" fill="none" stroke="#4A5528" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="26" r="6"></circle><path d="M50 32v26M24 42h52M50 58L30 86M50 58l20 14v14M20 88h60"></path></svg></sc-if>
+<sc-if value="{{d.pose2}}" hint-placeholder-val="{{false}}"><svg viewBox="0 0 100 100" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%" fill="none" stroke="#4A5528" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="50" cy="32" r="6"></circle><path d="M50 38v26M50 46L36 62M50 46l14 16M28 72c8-6 36-6 44 0M30 76c10 5 30 5 40 0M20 82h60"></path></svg></sc-if>
+<span style="position: absolute; top: 6px; left: 6px; background: #22281A; color: #F5EFE3; border-radius: 7px; padding: 1px 7px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 15px; line-height: 1.4">{{d.n}}</span>
+<span style="position: absolute; right: 6px; bottom: 6px; width: 22px; height: 22px; border-radius: 50%; background: #A8322D; color: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l14 8-14 8z"></path></svg></span>
+</div>
+</sc-if>
+<sc-if value="{{d.isToday}}" hint-placeholder-val="{{false}}">
+<div style="position: relative; aspect-ratio: 1 / 1">
+<span class="halo" aria-hidden="true" style="border-radius: 14px"></span>
+<span class="hop">
+<span aria-hidden="true" style="position: absolute; left: 14%; right: 14%; bottom: 1%; height: 7%; border-radius: 50%; background: rgba(34,40,26,.28); filter: blur(3px)"></span>
+<span aria-hidden="true" style="position: absolute; left: 10%; right: 10%; top: 40%; bottom: 6%; border-radius: 7%; background: #A8322D; box-shadow: inset -9px 0 0 rgba(0,0,0,.13), inset 0 9px 0 rgba(0,0,0,.18), inset 4px 0 0 rgba(255,255,255,.12)"></span>
+<span aria-hidden="true" style="position: absolute; left: 44%; width: 12%; top: 40%; bottom: 6%; background: #E9DDBF; box-shadow: inset -3px 0 0 rgba(0,0,0,.14), inset 0 9px 0 rgba(0,0,0,.14)"></span>
+<span class="" aria-hidden="true" style="position: absolute; inset: 0">
+<span style="position: absolute; left: 5%; right: 5%; top: 27%; height: 15%; border-radius: 9%; background: #A8322D; box-shadow: inset 0 -6px 0 rgba(0,0,0,.2), inset 0 3px 0 rgba(255,255,255,.25), 0 5px 8px rgba(0,0,0,.18)"></span>
+<span style="position: absolute; left: 43%; width: 14%; top: 27%; height: 15%; background: #E9DDBF; box-shadow: inset 0 -6px 0 rgba(0,0,0,.16), inset 0 3px 0 rgba(255,255,255,.3)"></span>
+<svg viewBox="0 0 60 40" style="position: absolute; left: 22%; top: 2%; width: 56%; height: auto; filter: drop-shadow(0 3px 2px rgba(0,0,0,.2))" fill="#E9DDBF" stroke="#6E1F1B" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M30 30C20 10 3 12 7 24c3 9 15 9 23 6z"></path><path d="M30 30C40 10 57 12 53 24c-3 9-15 9-23 6z"></path><path d="M12 19c5-3 11-1 15 6M48 19c-5-3-11-1-15 6" fill="none" stroke-opacity=".5"></path><circle cx="30" cy="30" r="5"></circle></svg>
+</span>
+<span style="position: absolute; right: 13%; bottom: 11%; min-width: 22px; height: 22px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #F5EFE3; color: #22281A; border: 1px solid rgba(34,40,26,.3); box-shadow: 0 2px 0 rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 12px">{{d.n}}</span>
+</span>
+</div>
+</sc-if>
+<sc-if value="{{d.isLocked}}" hint-placeholder-val="{{false}}">
+<div role="img" aria-label="Cadeau du {{d.n}} décembre" style="position: relative; aspect-ratio: 1 / 1">
+<span class="wig" style="animation-delay: {{d.delay}}">
+<span aria-hidden="true" style="position: absolute; left: 14%; right: 14%; bottom: 1%; height: 7%; border-radius: 50%; background: rgba(34,40,26,.28); filter: blur(3px)"></span>
+<span aria-hidden="true" style="position: absolute; left: 10%; right: 10%; top: 40%; bottom: 6%; border-radius: 7%; background: {{d.giftBg}}; box-shadow: inset -9px 0 0 rgba(0,0,0,.13), inset 0 9px 0 rgba(0,0,0,.18), inset 4px 0 0 rgba(255,255,255,.12)"></span>
+<span aria-hidden="true" style="position: absolute; left: 44%; width: 12%; top: 40%; bottom: 6%; background: {{d.ribbon}}; box-shadow: inset -3px 0 0 rgba(0,0,0,.14), inset 0 9px 0 rgba(0,0,0,.14)"></span>
+<span class="" aria-hidden="true" style="position: absolute; inset: 0">
+<span style="position: absolute; left: 5%; right: 5%; top: 27%; height: 15%; border-radius: 9%; background: {{d.giftBg}}; box-shadow: inset 0 -6px 0 rgba(0,0,0,.2), inset 0 3px 0 rgba(255,255,255,.25), 0 5px 8px rgba(0,0,0,.18)"></span>
+<span style="position: absolute; left: 43%; width: 14%; top: 27%; height: 15%; background: {{d.ribbon}}; box-shadow: inset 0 -6px 0 rgba(0,0,0,.16), inset 0 3px 0 rgba(255,255,255,.3)"></span>
+<svg viewBox="0 0 60 40" style="position: absolute; left: 22%; top: 2%; width: 56%; height: auto; filter: drop-shadow(0 3px 2px rgba(0,0,0,.2))" fill="{{d.ribbon}}" stroke="{{d.bowStroke}}" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M30 30C20 10 3 12 7 24c3 9 15 9 23 6z"></path><path d="M30 30C40 10 57 12 53 24c-3 9-15 9-23 6z"></path><path d="M12 19c5-3 11-1 15 6M48 19c-5-3-11-1-15 6" fill="none" stroke-opacity=".5"></path><circle cx="30" cy="30" r="5"></circle></svg>
+</span>
+<span style="position: absolute; right: 13%; bottom: 11%; min-width: 22px; height: 22px; padding: 0 5px; box-sizing: border-box; border-radius: 999px; background: #F5EFE3; color: #22281A; border: 1px solid rgba(34,40,26,.3); box-shadow: 0 2px 0 rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 12px">{{d.n}}</span>
+</span>
+</div>
+</sc-if>
+</sc-for>
+</div>
+</main>
+<section style="background: #3E442A; color: #F5EFE3; padding: 32px 16px; text-align: center">
+<h2 style="margin: 0 0 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.02em; line-height: 1.15">On continue ensemble ?</h2>
+<p style="margin: 0 0 20px; color: #ECE8D4; font-size: 15px">Retrouvez-moi sur les réseaux.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; justify-content: center">
+<a href="#" class="lift" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: #F5EFE3; color: #22281A; text-decoration: none; font-weight: 600; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"></circle></svg>Instagram</a>
+<a href="#" class="lift" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: #F5EFE3; color: #22281A; text-decoration: none; font-weight: 600; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="4"></rect><path d="M10 9.5l5 2.5-5 2.5z"></path></svg>YouTube</a>
+<a href="#" class="lift" style="display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px; background: #F5EFE3; color: #22281A; text-decoration: none; font-weight: 600; font-size: 15px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>Facebook</a>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var today = 8;
+    var G = [['#5F6B33','#F5EFE3','#3B4426'],['#A8322D','#E9DDBF','#6E1F1B'],['#E3D3B3','#A8322D','#6E1F1B'],['#3B4426','#C9493F','#22281A'],['#C2CBA6','#46511F','#2A3112']];
+    var days = [];
+    for (var n = 1; n <= 24; n++) {
+      days.push({ n: n, isPast: n < today, isToday: n === today, isLocked: n > today, giftBg: G[n % 5][0], ribbon: G[n % 5][1], bowStroke: G[n % 5][2], delay: ((n * 0.73) % 6).toFixed(2) + 's', thumbBg: ['#CFD5AE','#E3D3B3','#C2CBA6','#E6DCC2'][n % 4], pose0: n % 3 === 0, pose1: n % 3 === 1, pose2: n % 3 === 2 });
+    }
+    return { days: days };
+  }
+}
+</script>
+</body>
+</html>

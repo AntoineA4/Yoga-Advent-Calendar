@@ -1,0 +1,112 @@
+.header {
+  // Aligne le texte sur le conteneur de 1200 px (marge interne de 32 px comprise).
+  --bord: max(32px, calc((100% - 1200px) / 2 + 32px));
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 520px;
+  overflow: hidden;
+  background: var(--vert-bandeau);
+  color: var(--creme);
+
+  &__photo,
+  &__fade {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 64%;
+    height: 100%;
+  }
+
+  &__photo {
+    object-fit: cover;
+    object-position: 40% 60%;
+  }
+
+  // Déborde de 2 px : sinon le bord de la photo laisse un filet clair vertical
+  // quand sa position tombe sur une fraction de pixel (tablettes).
+  &__fade {
+    width: calc(64% + 2px);
+    background: linear-gradient(
+      90deg,
+      #3e442a 3px,
+      rgba(62, 68, 42, 0.88) 16%,
+      rgba(62, 68, 42, 0) 52%
+    );
+  }
+
+  &__text {
+    position: relative;
+    max-width: calc(560px + var(--bord));
+    padding: 72px 32px 72px var(--bord);
+  }
+
+  &__hello {
+    margin: 0;
+    font-family: var(--police-titre);
+    font-size: clamp(40px, 5vw, 64px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  &__line {
+    display: block;
+
+    &--name {
+      color: var(--rouge);
+      white-space: nowrap;
+    }
+  }
+
+  &__intro {
+    max-width: 480px;
+    margin: 20px 0 0;
+    color: #ece8d4;
+    font-size: 19px;
+  }
+
+  // Mobile : texte au-dessus, photo en dessous, fondue vers le haut.
+  @media (max-width: 760px) {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    min-height: 0;
+
+    &__text {
+      z-index: 1;
+      max-width: none;
+      padding: 32px 20px 4px;
+    }
+
+    &__hello {
+      font-size: 32px;
+    }
+
+    &__line--name {
+      padding-left: 1.1em;
+    }
+
+    &__intro {
+      margin-top: 12px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    &__photo {
+      position: static;
+      display: block;
+      width: 100%;
+      height: 240px;
+      object-position: 50% 62%;
+    }
+
+    &__fade {
+      top: auto;
+      bottom: 150px;
+      width: 100%;
+      height: 90px;
+      background: linear-gradient(180deg, #3e442a 0%, rgba(62, 68, 42, 0) 100%);
+    }
+  }
+}

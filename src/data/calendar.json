@@ -1,0 +1,167 @@
+{
+  "teacherName": "Marine",
+  "year": 2026,
+  "timezone": "Europe/Paris",
+  "legalUrl": "",
+  "contactUrl": "",
+  "socials": [
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/marine.yuj/"
+    },
+    {
+      "name": "YouTube",
+      "url": "https://www.youtube.com/@YogaavecMarine"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/Marine.yuj?locale=fr_FR"
+    }
+  ],
+  "days": [
+    {
+      "day": 1,
+      "title": "S'ancrer",
+      "duration": "36 min",
+      "video": "https://www.youtube.com/watch?v=dcwDS-6oha4"
+    },
+    {
+      "day": 2,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 3,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 4,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 5,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 6,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 7,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 8,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 9,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 10,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 11,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 12,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 13,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 14,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 15,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 16,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 17,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 18,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 19,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 20,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 21,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 22,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 23,
+      "title": "",
+      "duration": "",
+      "video": ""
+    },
+    {
+      "day": 24,
+      "title": "",
+      "duration": "",
+      "video": ""
+    }
+  ]
+}
