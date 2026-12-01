@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import Gift from '../Gift/Gift.jsx';
 import Confetti from '../Confetti/Confetti.jsx';
-import { TODAY_VARIANT } from '../DayCell/DayCell.jsx';
 import { getTitle } from '../../utils/format.js';
 import { getYoutubeId } from '../../utils/youtube.js';
 import './Opening.scss';
@@ -63,7 +62,7 @@ export default function Opening({ entry, animated, openerRef, onClose }) {
       {phase !== 'video' && (
         <div className="opening__stage">
           <div className={`opening__gift opening__gift--${phase}`}>
-            <Gift day={entry.day} variant={TODAY_VARIANT} />
+            <Gift day={entry.day} />
           </div>
         </div>
       )}

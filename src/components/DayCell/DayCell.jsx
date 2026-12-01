@@ -5,9 +5,6 @@ import { formatDate, getTitle } from '../../utils/format.js';
 import { getYoutubeId } from '../../utils/youtube.js';
 import './DayCell.scss';
 
-// Variante rouge / crème, toujours utilisée pour la case du jour.
-export const TODAY_VARIANT = 1;
-
 export default function DayCell({ entry, status, onOpen }) {
   if (status === 'past') return <PastCell entry={entry} onOpen={onOpen} />;
   if (status === 'today') return <TodayCell day={entry.day} onOpen={onOpen} />;
@@ -69,7 +66,7 @@ function TodayCell({ day, onOpen }) {
     >
       <span className="day-cell__halo" aria-hidden="true" />
       <span className="day-cell__hop">
-        <Gift day={day} variant={TODAY_VARIANT} />
+        <Gift day={day} />
       </span>
       <span className="day-cell__open">Ouvrir !</span>
     </button>

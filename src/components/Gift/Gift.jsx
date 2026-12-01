@@ -3,10 +3,10 @@ import './Gift.scss';
 export const GIFT_VARIANTS = 5;
 
 // Cadeau purement décoratif : c'est le bouton parent qui porte le label accessible.
-// `variant` permet de forcer une couleur (la case du jour est toujours rouge/crème).
-export default function Gift({ day, variant = day % GIFT_VARIANTS }) {
+// La couleur dépend du jour et ne change jamais, même à l'ouverture.
+export default function Gift({ day }) {
   return (
-    <span className={`gift gift--${variant}`} aria-hidden="true">
+    <span className={`gift gift--${day % GIFT_VARIANTS}`} aria-hidden="true">
       <span className="gift__shadow" />
       <span className="gift__body" />
       <span className="gift__ribbon" />
