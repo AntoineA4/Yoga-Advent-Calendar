@@ -5,13 +5,35 @@ import { formatDate, getTitle } from '../../utils/format.js';
 import { getYoutubeId } from '../../utils/youtube.js';
 import './DayCell.scss';
 
-export default function DayCell({ entry, status, onOpen }) {
-  if (status === 'past') return <PastCell entry={entry} onOpen={onOpen} />;
-  if (status === 'today') return <TodayCell day={entry.day} onOpen={onOpen} />;
-  return <LockedCell day={entry.day} />;
+export default function DayCell({ entry, status, opened, onOpen }) {
+  if (status !== 'past' && status !== 'today') return <LockedCell day={entry.day} />;
+  return (
+    <UnlockedCell entry={entry} isGift={status === 'today' && !opened} onOpen={onOpen} />
+  );
 }
 
-function PastCell({ entry, onOpen }) {
+// Un seul <button> pour le cadeau du jour et la case à revoir : il reste en place quand
+// le contenu change, ce qui permet de lui rendre le focus à la fermeture de la fenêtre.
+function UnlockedCell({ entry, isGift, onOpen }) {
+  const { day } = entry;
+
+  return (
+    <button
+      type="button"
+      className={`day-cell day-cell--${isGift ? 'gift' : 'past'}`}
+      aria-label={
+        isGift
+          ? `Ouvrir le cadeau du ${formatDate(day)}`
+          : `Revoir la séance du ${formatDate(day)} : ${getTitle(entry)}`
+      }
+      onClick={(event) => onOpen(day, isGift, event.currentTarget)}
+    >
+      {isGift ? <TodayContent day={day} /> : <PastContent entry={entry} />}
+    </button>
+  );
+}
+
+function PastContent({ entry }) {
   const { day, duration } = entry;
   const videoId = getYoutubeId(entry.video);
   const [brokenId, setBrokenId] = useState(null);
@@ -23,12 +45,7 @@ function PastCell({ entry, onOpen }) {
   }
 
   return (
-    <button
-      type="button"
-      className="day-cell day-cell--past"
-      aria-label={`Revoir la séance du ${formatDate(day)} : ${getTitle(entry)}`}
-      onClick={(event) => onOpen(day, false, event.currentTarget)}
-    >
+    <>
       {hasThumbnail ? (
         <img
           className="day-cell__thumbnail"
@@ -52,24 +69,19 @@ function PastCell({ entry, onOpen }) {
           </svg>
         </span>
       </span>
-    </button>
+    </>
   );
 }
 
-function TodayCell({ day, onOpen }) {
+function TodayContent({ day }) {
   return (
-    <button
-      type="button"
-      className="day-cell day-cell--gift"
-      aria-label={`Ouvrir le cadeau du ${formatDate(day)}`}
-      onClick={(event) => onOpen(day, true, event.currentTarget)}
-    >
+    <>
       <span className="day-cell__halo" aria-hidden="true" />
       <span className="day-cell__hop">
         <Gift day={day} />
       </span>
       <span className="day-cell__open">Ouvrir !</span>
-    </button>
+    </>
   );
 }
 

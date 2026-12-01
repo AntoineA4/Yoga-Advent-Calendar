@@ -19,6 +19,9 @@ export default function App() {
   const [opened, setOpened] = useState(null);
   const openerRef = useRef(null);
 
+  // Le cadeau ne devient une miniature qu'à la fermeture, pas sous l'animation d'ouverture.
+  const showTodayOpened = openedToday && !opened?.animated;
+
   function open(day, animated, button) {
     openerRef.current = button;
     setOpened({ day, animated });
@@ -32,7 +35,12 @@ export default function App() {
       <Header name={calendar.teacherName} />
       <main className="app__main">
         <CalendarTitle currentDay={currentDay} openedToday={openedToday} />
-        <CalendarGrid currentDay={currentDay} findEntry={findEntry} onOpen={open} />
+        <CalendarGrid
+          currentDay={currentDay}
+          todayOpened={showTodayOpened}
+          findEntry={findEntry}
+          onOpen={open}
+        />
       </main>
       <Socials links={calendar.socials} />
       <Footer
