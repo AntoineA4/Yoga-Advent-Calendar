@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { useCallback, useRef, useState } from 'react';
 import calendar from './data/calendar.json';
 import { useCurrentDay } from './hooks/useCurrentDay.js';
@@ -48,6 +49,7 @@ export default function App() {
           onClose={close}
         />
       )}
+      <Analytics />
     </div>
   );
 }
