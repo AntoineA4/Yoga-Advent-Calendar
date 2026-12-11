@@ -74,6 +74,11 @@
     }
   }
 
+  &__missed {
+    color: var(--olive-fonce);
+    font-weight: 600;
+  }
+
   // Mobile : 3 lignes. La maquette mobile n'a ni pastille ni légende.
   @media (max-width: 560px) {
     &__heading {

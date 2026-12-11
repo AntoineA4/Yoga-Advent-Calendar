@@ -23,11 +23,15 @@ export function getCurrentDay({ year, timeZone = 'Europe/Paris', now = new Date(
   return Math.min(get('day'), AFTER);
 }
 
-// Cases ouvertes : toutes les cases passées, plus celle du jour si elle a été ouverte.
-export function getOpenedCount(currentDay, openedToday) {
-  const past = Math.max(0, currentDay - FIRST_DAY);
-  const hasToday = currentDay >= FIRST_DAY && currentDay <= LAST_DAY;
-  return past + (hasToday && openedToday ? 1 : 0);
+// Progression du visiteur : cases réellement ouvertes, et jours passés jamais ouverts.
+export function getProgress(currentDay, openedDays) {
+  let opened = 0;
+  let missed = 0;
+  for (let day = FIRST_DAY; day <= Math.min(currentDay, LAST_DAY); day++) {
+    if (openedDays.has(day)) opened++;
+    else if (day < currentDay) missed++;
+  }
+  return { opened, missed };
 }
 
 // Lit `?jour=8`. À n'appeler qu'en développement (import.meta.env.DEV).
@@ -42,4 +46,13 @@ export function getDayStatus(day, currentDay) {
   if (day < currentDay) return 'past';
   if (day === currentDay) return 'today';
   return 'locked';
+}
+
+// Affichage d'une case selon la date ET ce que le visiteur a déjà ouvert :
+// 'seen' (miniature) | 'today' | 'missed' (cadeau à rattraper) | 'locked'
+export function getCellState(day, currentDay, isOpened) {
+  const status = getDayStatus(day, currentDay);
+  if (status === 'locked') return 'locked';
+  if (isOpened) return 'seen';
+  return status === 'today' ? 'today' : 'missed';
 }

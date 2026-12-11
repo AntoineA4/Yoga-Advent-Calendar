@@ -2,7 +2,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { useCallback, useRef, useState } from 'react';
 import calendar from './data/calendar.json';
 import { useCurrentDay } from './hooks/useCurrentDay.js';
-import { useOpenedToday } from './hooks/useOpenedToday.js';
+import { useOpenedDays } from './hooks/useOpenedDays.js';
 import Header from './components/Header/Header.jsx';
 import CalendarTitle from './components/CalendarTitle/CalendarTitle.jsx';
 import CalendarGrid from './components/CalendarGrid/CalendarGrid.jsx';
@@ -15,17 +15,18 @@ const findEntry = (day) => calendar.days.find((entry) => entry.day === day) ?? {
 
 export default function App() {
   const currentDay = useCurrentDay(calendar.year, calendar.timezone);
-  const [openedToday, markOpened] = useOpenedToday(calendar.year, currentDay);
+  const [openedDays, markOpened] = useOpenedDays(calendar.year);
   const [opened, setOpened] = useState(null);
   const openerRef = useRef(null);
 
-  // Le cadeau ne devient une miniature qu'à la fermeture, pas sous l'animation d'ouverture.
-  const showTodayOpened = openedToday && !opened?.animated;
+  // Un cadeau ne devient une miniature qu'à la fermeture, pas sous l'animation d'ouverture.
+  const isShownOpened = (day) =>
+    openedDays.has(day) && !(opened?.animated && opened.day === day);
 
   function open(day, animated, button) {
     openerRef.current = button;
     setOpened({ day, animated });
-    if (day === currentDay) markOpened(day);
+    markOpened(day);
   }
 
   const close = useCallback(() => setOpened(null), []);
@@ -34,10 +35,10 @@ export default function App() {
     <div className="app">
       <Header name={calendar.teacherName} />
       <main className="app__main">
-        <CalendarTitle currentDay={currentDay} openedToday={openedToday} />
+        <CalendarTitle currentDay={currentDay} openedDays={openedDays} />
         <CalendarGrid
           currentDay={currentDay}
-          todayOpened={showTodayOpened}
+          isShownOpened={isShownOpened}
           findEntry={findEntry}
           onOpen={open}
         />

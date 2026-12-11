@@ -5,30 +5,34 @@ import { formatDate, getTitle } from '../../utils/format.js';
 import { getYoutubeId } from '../../utils/youtube.js';
 import './DayCell.scss';
 
-export default function DayCell({ entry, status, opened, onOpen }) {
-  if (status !== 'past' && status !== 'today') return <LockedCell day={entry.day} />;
-  return (
-    <UnlockedCell entry={entry} isGift={status === 'today' && !opened} onOpen={onOpen} />
-  );
+// state : 'seen' | 'today' | 'missed' | 'locked' (voir getCellState)
+export default function DayCell({ entry, state, onOpen }) {
+  if (state === 'locked') return <LockedCell day={entry.day} />;
+  return <UnlockedCell entry={entry} state={state} onOpen={onOpen} />;
 }
 
-// Un seul <button> pour le cadeau du jour et la case à revoir : il reste en place quand
+function getLabel(state, entry) {
+  const date = formatDate(entry.day);
+  if (state === 'today') return `Ouvrir le cadeau du ${date}`;
+  if (state === 'missed') return `Séance à rattraper : ouvrir le cadeau du ${date}`;
+  return `Revoir la séance du ${date} : ${getTitle(entry)}`;
+}
+
+// Un seul <button> pour le cadeau et la case à revoir : il reste en place quand
 // le contenu change, ce qui permet de lui rendre le focus à la fermeture de la fenêtre.
-function UnlockedCell({ entry, isGift, onOpen }) {
+function UnlockedCell({ entry, state, onOpen }) {
   const { day } = entry;
+  const isGift = state !== 'seen';
 
   return (
     <button
       type="button"
       className={`day-cell day-cell--${isGift ? 'gift' : 'past'}`}
-      aria-label={
-        isGift
-          ? `Ouvrir le cadeau du ${formatDate(day)}`
-          : `Revoir la séance du ${formatDate(day)} : ${getTitle(entry)}`
-      }
+      aria-label={getLabel(state, entry)}
       onClick={(event) => onOpen(day, isGift, event.currentTarget)}
     >
-      {isGift ? <TodayContent day={day} /> : <PastContent entry={entry} />}
+      {(state === 'today' || state === 'missed') && <GiftContent day={day} />}
+      {state === 'seen' && <PastContent entry={entry} />}
     </button>
   );
 }
@@ -73,7 +77,8 @@ function PastContent({ entry }) {
   );
 }
 
-function TodayContent({ day }) {
+// Cadeau du jour et jours passés jamais ouverts : même présentation.
+function GiftContent({ day }) {
   return (
     <>
       <span className="day-cell__halo" aria-hidden="true" />

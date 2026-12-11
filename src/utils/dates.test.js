@@ -1,6 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { getCurrentDay, getDayStatus, getForcedDay, getOpenedCount } from './dates.js';
+import {
+  getCellState,
+  getCurrentDay,
+  getDayStatus,
+  getForcedDay,
+  getProgress,
+} from './dates.js';
 
 const at = (iso) => getCurrentDay({ year: 2026, now: new Date(iso) });
 
@@ -36,13 +42,25 @@ test('mode test ?jour=', () => {
   assert.equal(getForcedDay(''), null);
 });
 
-test('nombre de cases ouvertes', () => {
-  assert.equal(getOpenedCount(0, false), 0);
-  assert.equal(getOpenedCount(0, true), 0);
-  assert.equal(getOpenedCount(1, false), 0);
-  assert.equal(getOpenedCount(1, true), 1);
-  assert.equal(getOpenedCount(8, false), 7);
-  assert.equal(getOpenedCount(8, true), 8);
-  assert.equal(getOpenedCount(24, true), 24);
-  assert.equal(getOpenedCount(25, false), 24);
+test('progression : cases ouvertes et à rattraper', () => {
+  const none = new Set();
+  const all = new Set(Array.from({ length: 24 }, (_, i) => i + 1));
+  assert.deepEqual(getProgress(0, all), { opened: 0, missed: 0 });
+  assert.deepEqual(getProgress(1, none), { opened: 0, missed: 0 });
+  assert.deepEqual(getProgress(1, new Set([1])), { opened: 1, missed: 0 });
+  assert.deepEqual(getProgress(8, none), { opened: 0, missed: 7 });
+  // Jours 2 et 8 ouverts : 1, 3, 4, 5, 6, 7 à rattraper ; le jour 8 ne compte jamais comme manqué.
+  assert.deepEqual(getProgress(8, new Set([2, 8])), { opened: 2, missed: 6 });
+  // Une case future dans le stockage (mode test ?jour=) n'est pas comptée.
+  assert.deepEqual(getProgress(3, new Set([10])), { opened: 0, missed: 2 });
+  assert.deepEqual(getProgress(25, all), { opened: 24, missed: 0 });
+  assert.deepEqual(getProgress(25, none), { opened: 0, missed: 24 });
+});
+
+test('état affiché des cases', () => {
+  assert.equal(getCellState(5, 8, false), 'missed');
+  assert.equal(getCellState(5, 8, true), 'seen');
+  assert.equal(getCellState(8, 8, false), 'today');
+  assert.equal(getCellState(8, 8, true), 'seen');
+  assert.equal(getCellState(9, 8, true), 'locked');
 });

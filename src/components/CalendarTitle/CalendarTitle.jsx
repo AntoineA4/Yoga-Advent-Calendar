@@ -1,8 +1,8 @@
-import { LAST_DAY, getOpenedCount } from '../../utils/dates.js';
+import { LAST_DAY, getProgress } from '../../utils/dates.js';
 import './CalendarTitle.scss';
 
-export default function CalendarTitle({ currentDay, openedToday }) {
-  const opened = getOpenedCount(currentDay, openedToday);
+export default function CalendarTitle({ currentDay, openedDays }) {
+  const { opened, missed } = getProgress(currentDay, openedDays);
   const plural = opened > 1 ? 's' : '';
 
   return (
@@ -18,11 +18,17 @@ export default function CalendarTitle({ currentDay, openedToday }) {
       <div className="calendar-title__infos">
         <p className="calendar-title__count">
           {opened} case{plural} ouverte{plural} sur {LAST_DAY}
+          {missed > 0 && (
+            <span className="calendar-title__missed">
+              {' · '}
+              {missed} à rattraper
+            </span>
+          )}
         </p>
         <ul className="calendar-title__legend">
           <li className="calendar-title__item">
-            <span className="calendar-title__swatch calendar-title__swatch--today" />
-            Aujourd'hui
+            <span className="calendar-title__swatch calendar-title__swatch--today" />À
+            ouvrir
           </li>
           <li className="calendar-title__item">
             <span className="calendar-title__swatch calendar-title__swatch--past" />À revoir

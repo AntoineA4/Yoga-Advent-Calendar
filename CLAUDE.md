@@ -27,8 +27,10 @@ Les vidéos sont ajoutées petit à petit dans `src/data/calendar.json`, puis co
 ## Logique des dates
 - « Aujourd'hui » est calculé dans le fuseau **Europe/Paris** (`Intl.DateTimeFormat`), pas avec l'heure locale du visiteur.
 - Avant le 1er décembre : aucune case ouverte. Après le 24 : toutes « à revoir ».
-- 3 états de case :
-  - **passée** (jour < aujourd'hui) : miniature de la vidéo, ouvre directement la vidéo ;
+- Les cases ouvertes par le visiteur sont mémorisées dans `localStorage` (`useOpenedDays`), sans quoi on ne saurait pas ce qu'il a manqué.
+- 4 états de case :
+  - **vue** (passée ou du jour, déjà ouverte) : miniature de la vidéo, ouvre directement la vidéo ;
+  - **à rattraper** (passée, jamais ouverte) : présenté exactement comme le cadeau du jour (rebond, halo, « Ouvrir ! »), s'ouvre avec l'animation ;
   - **du jour** : cadeau animé, lance l'animation d'ouverture puis la vidéo ;
   - **à venir** : cadeau fermé. Au clic, il tremble 0,5 s (refus) et ne s'ouvre pas.
 - Mode test : `?jour=8` force le jour courant, **uniquement en développement** (`import.meta.env.DEV`).
